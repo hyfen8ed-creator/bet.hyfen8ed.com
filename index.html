@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>BET — Bringing Everything Together | hyFen8ed</title>
+  <title>AND — Activities Needed Daily | hyFen8ed</title>
   <meta name="description" content="Shuffle deck of free, low-pressure things to do together — part of the hyFen8ed suite." />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="BET" />
+  <meta name="apple-mobile-web-app-title" content="AND" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -25,9 +25,9 @@
       --bet-fg: #ffffff;
       --bet-muted: #9ca3af;
       --bet-border: #242424;
-      --bet-accent: #ff7a00;
-      --bet-accent-fg: #000000;
-      --bet-accent-soft: rgba(255, 122, 0, 0.15);
+      --bet-accent: #ef4444;
+      --bet-accent-fg: #ffffff;
+      --bet-accent-soft: rgba(239, 68, 68, 0.16);
     }
     html[data-theme="light"] {
       --bet-bg: #ffffff;
@@ -36,9 +36,9 @@
       --bet-fg: #0a0a0a;
       --bet-muted: #52525b;
       --bet-border: #e4e4e7;
-      --bet-accent: #c85a00;
+      --bet-accent: #dc2626;
       --bet-accent-fg: #ffffff;
-      --bet-accent-soft: rgba(200, 90, 0, 0.12);
+      --bet-accent-soft: rgba(220, 38, 38, 0.12);
     }
     body {
       background: var(--bet-bg);
@@ -74,8 +74,8 @@
     <header class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center gap-2 rounded-full border bet-border bet-card px-3 py-1.5 text-xs font-semibold">
         <span class="w-2.5 h-2.5 rounded-full" style="background: var(--bet-accent);"></span>
-        <span class="bet-accent-text font-bold tracking-wide">BET</span>
-        <span class="bet-muted font-normal">Bringing Everything Together</span>
+        <span class="bet-accent-text font-bold tracking-wide">AND</span>
+        <span class="bet-muted font-normal">Activities Needed Daily</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="openRoomModal()" class="inline-flex items-center gap-1.5 rounded-full border bet-accent-outline px-3 py-1.5 text-xs font-medium hover:opacity-85 transition-opacity">
@@ -90,10 +90,10 @@
     <!-- Hero -->
     <section class="text-center space-y-2 pt-1">
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-2 bet-accent-border overflow-hidden shadow-sm bg-black select-none">
-        <img src="icon-192.png" alt="BET logo" class="w-full h-full object-cover" />
+        <img src="icon-192.png" alt="AND logo" class="w-full h-full object-cover" />
       </div>
       <div>
-        <h1 class="font-serif-display text-3xl font-bold tracking-tight bet-fg">Bringing Everything Together</h1>
+        <h1 class="font-serif-display text-3xl font-bold tracking-tight bet-fg">Activities Needed Daily</h1>
         <p class="font-serif-display italic text-sm bet-muted mt-0.5">Free, low-pressure moments · No planning required</p>
       </div>
     </section>
@@ -134,7 +134,7 @@
           ☆
         </button>
         <button onclick="markDoneTogether()" class="bet-accent-btn flex-1 rounded-xl py-2.5 px-3 text-xs font-bold hover:opacity-90 transition-opacity">
-          ✓ BET — Let’s Do It!
+          ✓ AND — Let’s Do It!
         </button>
       </div>
     </section>
@@ -171,7 +171,7 @@
             class="rounded-xl bet-bg border bet-border px-2.5 py-2 text-xs bet-fg focus:outline-none focus:border-[var(--bet-accent)]" />
         </div>
         <button type="submit" class="bet-accent-btn w-full rounded-xl py-2 text-xs font-bold hover:opacity-90 transition-opacity">
-          Add to Our BET Deck
+          Add to Our AND Deck
         </button>
       </form>
     </section>
@@ -195,7 +195,7 @@
       <div class="flex items-center justify-center gap-2 text-xs">
         <a href="https://us.hyfen8ed.com" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">US</a>
         <a href="https://or.hyfen8ed.com" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">OR</a>
-        <span class="px-4 py-1.5 rounded-full bet-accent-outline border font-bold tracking-wide">BET</span>
+        <span class="px-4 py-1.5 rounded-full bet-accent-outline border font-bold tracking-wide">AND</span>
       </div>
       <div class="flex items-center justify-center gap-2 text-xs">
         <a href="https://biblecompass.hyfen8ed.com" target="_blank" rel="noopener"
@@ -435,7 +435,7 @@
       });
       syncToCloud();
       renderBottomList();
-      showToast('BET! Logged to Done Together ✓');
+      showToast('Logged to Done Together ✓');
     };
 
     window.toggleIdeaForm = () => {
@@ -462,7 +462,7 @@
       e.target.reset();
       toggleIdeaForm();
       renderCard(item);
-      showToast('Added to your BET deck ✓');
+      showToast('Added to your AND deck ✓');
     };
 
     window.switchListTab = (tab) => {
@@ -495,7 +495,7 @@
       const wrap = document.getElementById('bottomList');
       if (state.listTab === 'done') {
         if (!state.doneLog.length) {
-          wrap.innerHTML = `<div class="text-xs bet-muted text-center py-4">No moments logged yet. Tap <strong class="bet-fg">✓ BET — Let’s Do It!</strong> to save a memory.</div>`;
+          wrap.innerHTML = `<div class="text-xs bet-muted text-center py-4">No moments logged yet. Tap <strong class="bet-fg">✓ AND — Let’s Do It!</strong> to save a memory.</div>`;
           return;
         }
         wrap.innerHTML = state.doneLog.slice(0, 30).map((d) => `
