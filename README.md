@@ -1,2 +1,2 @@
 # bet.hyfen8ed.com
-AND — Activities Needed Daily: Shuffle deck of free activities for couples (part of the hyFen8ed suite)
+BET — Bringing Everyone Together: Positive-stories-only community PWA (part of the hyFen8ed suite)

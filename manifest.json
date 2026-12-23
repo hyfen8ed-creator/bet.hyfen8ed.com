@@ -1,7 +1,7 @@
 {
-  "name": "AND — Activities Needed Daily",
-  "short_name": "AND",
-  "description": "Shuffle deck of free, low-pressure things to do together — part of the hyFen8ed suite.",
+  "name": "BET — Bringing Everyone Together",
+  "short_name": "BET",
+  "description": "Positive-stories-only community by hyFen8ed. Real wins, comebacks, kindness, and hope.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#000000",

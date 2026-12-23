@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>AND — Activities Needed Daily | hyFen8ed</title>
-  <meta name="description" content="Shuffle deck of free, low-pressure things to do together — part of the hyFen8ed suite." />
+  <title>BET — Bringing Everyone Together | hyFen8ed</title>
+  <meta name="description" content="Bringing Everyone Together — a positive-stories-only community by hyFen8ed. Real wins, comebacks, kindness, and hope." />
   <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="AND" />
+  <meta name="apple-mobile-web-app-title" content="BET" />
   <link rel="manifest" href="manifest.json" />
   <link rel="icon" type="image/png" href="favicon.png" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
@@ -25,9 +25,9 @@
       --bet-fg: #ffffff;
       --bet-muted: #9ca3af;
       --bet-border: #242424;
-      --bet-accent: #ef4444;
-      --bet-accent-fg: #ffffff;
-      --bet-accent-soft: rgba(239, 68, 68, 0.16);
+      --bet-accent: #ff7a00;
+      --bet-accent-fg: #000000;
+      --bet-accent-soft: rgba(255, 122, 0, 0.16);
     }
     html[data-theme="light"] {
       --bet-bg: #ffffff;
@@ -36,9 +36,9 @@
       --bet-fg: #0a0a0a;
       --bet-muted: #52525b;
       --bet-border: #e4e4e7;
-      --bet-accent: #dc2626;
+      --bet-accent: #c85a00;
       --bet-accent-fg: #ffffff;
-      --bet-accent-soft: rgba(220, 38, 38, 0.12);
+      --bet-accent-soft: rgba(200, 90, 0, 0.12);
     }
     body {
       background: var(--bet-bg);
@@ -60,11 +60,8 @@
     .bet-accent-btn { background: var(--bet-accent); color: var(--bet-accent-fg); }
     .bet-accent-outline { border-color: var(--bet-accent); background: var(--bet-accent-soft); color: var(--bet-accent); }
     .chip-active { background: var(--bet-accent); color: var(--bet-accent-fg); border-color: var(--bet-accent); font-weight: 600; }
-    @keyframes cardFlip {
-      0% { opacity: 0; transform: translateY(8px) scale(0.97); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .animate-card { animation: cardFlip 0.22s ease-out; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="min-h-screen antialiased">
@@ -74,14 +71,14 @@
     <header class="flex items-center justify-between gap-2">
       <div class="inline-flex items-center gap-2 rounded-full border bet-border bet-card px-3 py-1.5 text-xs font-semibold">
         <span class="w-2.5 h-2.5 rounded-full" style="background: var(--bet-accent);"></span>
-        <span class="bet-accent-text font-bold tracking-wide">AND</span>
-        <span class="bet-muted font-normal">Activities Needed Daily</span>
+        <span class="bet-accent-text font-bold tracking-wide">BET</span>
+        <span class="bet-muted font-normal">Bringing Everyone Together</span>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openRoomModal()" class="inline-flex items-center gap-1.5 rounded-full border bet-accent-outline px-3 py-1.5 text-xs font-medium hover:opacity-85 transition-opacity">
-          <span class="w-2 h-2 rounded-full" style="background: var(--bet-accent);"></span>
-          <span id="roomBadge" class="font-mono">Local</span>
-        </button>
+        <span id="liveBadge" class="inline-flex items-center gap-1.5 rounded-full border bet-accent-outline px-2.5 py-1 text-[11px] font-medium">
+          <span class="w-1.5 h-1.5 rounded-full bg-green-400"></span>
+          <span>Live</span>
+        </span>
         <button onclick="toggleTheme()" id="themeBtn" title="Switch Light / Dark Mode" aria-label="Toggle Light/Dark Mode"
           class="w-8 h-8 rounded-full border bet-border bet-card flex items-center justify-center bet-fg hover:opacity-80 transition-opacity text-xs">☀</button>
       </div>
@@ -90,112 +87,77 @@
     <!-- Hero -->
     <section class="text-center space-y-2 pt-1">
       <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl border-2 bet-accent-border overflow-hidden shadow-sm bg-black select-none">
-        <img src="icon-192.png" alt="AND logo" class="w-full h-full object-cover" />
+        <img src="icon-192.png" alt="BET logo" class="w-full h-full object-cover" />
       </div>
       <div>
-        <h1 class="font-serif-display text-3xl font-bold tracking-tight bet-fg">Activities Needed Daily</h1>
-        <p class="font-serif-display italic text-sm bet-muted mt-0.5">Free, low-pressure moments · No planning required</p>
+        <h1 class="font-serif-display text-3xl font-bold tracking-tight bet-fg">Bringing Everyone Together</h1>
+        <p class="font-serif-display italic text-sm bet-muted mt-0.5">Positive stories only · Real wins, comebacks &amp; hope</p>
       </div>
     </section>
 
-    <!-- Filters -->
+    <!-- Community Ethos Card -->
+    <section class="rounded-2xl border bet-accent-border bet-accent-soft p-3.5 text-xs leading-relaxed">
+      <div class="font-semibold bet-accent-text mb-1">House Rule: Empathy Yes, Doom No.</div>
+      <p class="bet-fg opacity-90">
+        Life is heavy enough. We have empathy for the struggle, but we refuse to make pain an identity. Share a win, a comeback, a quiet miracle, or someone who showed up for you today.
+      </p>
+    </section>
+
+    <!-- Share a Positive Story -->
     <section class="rounded-2xl border bet-border bet-card p-4 space-y-3">
-      <div class="space-y-1.5">
-        <div class="text-[11px] font-semibold uppercase tracking-wider bet-muted">Energy Level</div>
-        <div id="energyChips" class="flex flex-wrap gap-1.5"></div>
-      </div>
-      <div class="space-y-1.5">
-        <div class="text-[11px] font-semibold uppercase tracking-wider bet-muted">Vibe / Setting</div>
-        <div id="vibeChips" class="flex flex-wrap gap-1.5"></div>
-      </div>
-    </section>
-
-    <!-- Shuffle Deck Card -->
-    <section class="rounded-2xl border-2 bet-accent-border bet-card p-5 space-y-4">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-1.5 flex-wrap">
-          <span id="cardVibeBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bet-accent-soft bet-accent-text">At Home</span>
-          <span id="cardEnergyBadge" class="px-2.5 py-1 rounded-full text-[11px] font-medium bet-card-2 bet-muted border bet-border">Low Energy</span>
-        </div>
-        <span id="cardTimeBadge" class="text-xs bet-muted font-mono shrink-0">20 min · $0</span>
-      </div>
-
-      <div id="deckCardBody" class="space-y-2 py-2 animate-card">
-        <h3 id="cardTitle" class="font-serif-display text-2xl font-bold bet-fg leading-snug">Song-for-Song DJ Trade</h3>
-        <p id="cardDesc" class="text-sm bet-muted leading-relaxed">Take turns playing 3 songs each that meant something to you at a different chapter of life. Zero judging—just listen.</p>
-      </div>
-
-      <div class="flex items-center gap-2 pt-1">
-        <button onclick="shuffleCard()" class="flex-1 rounded-xl border bet-border bet-card-2 py-2.5 px-3 text-xs font-semibold bet-fg hover:opacity-85 transition-opacity">
-          ↻ Shuffle Deck
-        </button>
-        <button id="favBtn" onclick="toggleFavorite()" title="Save to Favorites"
-          class="rounded-xl border bet-border bet-card-2 py-2.5 px-3.5 text-xs font-semibold bet-muted hover:opacity-85 transition-opacity">
-          ☆
-        </button>
-        <button onclick="markDoneTogether()" class="bet-accent-btn flex-1 rounded-xl py-2.5 px-3 text-xs font-bold hover:opacity-90 transition-opacity">
-          ✓ AND — Let’s Do It!
-        </button>
-      </div>
-    </section>
-
-    <!-- Add Your Own Idea -->
-    <section class="rounded-2xl border bet-border bet-card p-4 space-y-3">
-      <button onclick="toggleIdeaForm()" class="w-full flex items-center justify-between text-left">
+      <button onclick="toggleCompose()" class="w-full flex items-center justify-between text-left">
         <div>
-          <h2 class="text-xs font-semibold uppercase tracking-wider bet-muted">Add Our Own Idea</h2>
-          <p class="text-[11px] bet-muted mt-0.5">Drop your own free date nights, kid hangouts, or chill rituals</p>
+          <h2 class="text-xs font-semibold uppercase tracking-wider bet-fg">Share a Positive Story</h2>
+          <p class="text-[11px] bet-muted mt-0.5">Drop something real and good — big or small</p>
         </div>
-        <span id="ideaFormChevron" class="text-xs bet-accent-text font-bold">+ Add</span>
+        <span id="composeChevron" class="bet-accent-btn rounded-full px-3 py-1 text-xs font-bold">+ Share</span>
       </button>
 
-      <form id="customIdeaForm" onsubmit="saveCustomIdea(event)" class="hidden space-y-2.5 pt-2 border-t bet-border">
-        <input id="ideaTitle" type="text" required placeholder="Activity idea (e.g., Porch acoustic jam + hot cocoa)"
-          class="w-full rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg placeholder:text-zinc-500 focus:outline-none focus:border-[var(--bet-accent)]" />
-        <textarea id="ideaDesc" rows="2" placeholder="How to make it easy to start (optional)"
-          class="w-full rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg placeholder:text-zinc-500 focus:outline-none focus:border-[var(--bet-accent)]"></textarea>
-        <div class="grid grid-cols-3 gap-2">
-          <select id="ideaEnergy" class="rounded-xl bet-bg border bet-border px-2.5 py-2 text-xs bet-fg focus:outline-none focus:border-[var(--bet-accent)]">
-            <option value="low">Low (25%)</option>
-            <option value="chill" selected>Chill (50%)</option>
-            <option value="active">Active (100%)</option>
+      <form id="storyForm" onsubmit="submitStory(event)" class="hidden space-y-3 pt-2 border-t bet-border">
+        <div class="grid grid-cols-2 gap-2">
+          <input id="storyAuthor" type="text" maxlength="28" placeholder="Your name or handle (optional)"
+            class="w-full rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg placeholder:text-zinc-500 focus:outline-none focus:border-[var(--bet-accent)]" />
+          <select id="storyCategory" class="rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg focus:outline-none focus:border-[var(--bet-accent)]">
+            <option value="comeback">Comeback / Recovery</option>
+            <option value="win">Small Win</option>
+            <option value="kindness">Kindness</option>
+            <option value="gratitude">Gratitude</option>
+            <option value="family">Family &amp; Love</option>
+            <option value="faith">Faith &amp; Hope</option>
           </select>
-          <select id="ideaVibe" class="rounded-xl bet-bg border bet-border px-2.5 py-2 text-xs bet-fg focus:outline-none focus:border-[var(--bet-accent)]">
-            <option value="home">At Home</option>
-            <option value="outside">Outside</option>
-            <option value="family">Family / Kids</option>
-            <option value="creative">Creative / Music</option>
-            <option value="talk">Deep Talk</option>
-          </select>
-          <input id="ideaTime" type="text" value="20 min" placeholder="Time"
-            class="rounded-xl bet-bg border bet-border px-2.5 py-2 text-xs bet-fg focus:outline-none focus:border-[var(--bet-accent)]" />
         </div>
-        <button type="submit" class="bet-accent-btn w-full rounded-xl py-2 text-xs font-bold hover:opacity-90 transition-opacity">
-          Add to Our AND Deck
+
+        <input id="storyTitle" type="text" maxlength="80" required placeholder="Headline (e.g., 30 days clean & cooked dinner for my family)"
+          class="w-full rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg placeholder:text-zinc-500 focus:outline-none focus:border-[var(--bet-accent)]" />
+
+        <textarea id="storyBody" rows="3" maxlength="600" required placeholder="Tell the story — what happened, what shifted, or what gave you hope?"
+          class="w-full rounded-xl bet-bg border bet-border px-3 py-2 text-xs bet-fg placeholder:text-zinc-500 focus:outline-none focus:border-[var(--bet-accent)] resize-none"></textarea>
+
+        <label class="flex items-start gap-2 text-[11px] bet-muted cursor-pointer select-none">
+          <input id="storyPledge" type="checkbox" required class="mt-0.5 accent-[#ff7a00]" />
+          <span>I’m sharing a real positive story, win, or moment of hope (no drama, bashing, or doom).</span>
+        </label>
+
+        <button type="submit" class="bet-accent-btn w-full rounded-xl py-2.5 text-xs font-bold hover:opacity-90 transition-opacity">
+          Post Positive Story
         </button>
       </form>
     </section>
 
-    <!-- Favorites & Memories Tabs -->
-    <section class="rounded-2xl border bet-border bet-card p-4 space-y-3">
-      <div class="flex items-center gap-2">
-        <button id="tabDoneBtn" onclick="switchListTab('done')" class="px-3 py-1.5 rounded-full border text-xs chip-active">
-          Done Together (<span id="doneCount">0</span>)
-        </button>
-        <button id="tabFavBtn" onclick="switchListTab('favs')" class="px-3 py-1.5 rounded-full border bet-border bet-bg bet-muted text-xs">
-          Favorites (<span id="favCount">0</span>)
-        </button>
-      </div>
-      <div id="bottomList" class="space-y-2 max-h-64 overflow-y-auto"></div>
-    </section>
+    <!-- Category Filters -->
+    <div id="categoryFilters" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+    <!-- Community Stories Feed -->
+    <main id="storiesFeed" class="space-y-3"></main>
 
     <!-- hyFen8ed Suite Footer -->
     <footer class="pt-4 border-t bet-border text-center space-y-2.5 pb-4">
       <p class="font-serif-display italic text-xs bet-muted">hyFen8ed presents</p>
-      <div class="flex items-center justify-center gap-2 text-xs">
-        <a href="https://us.hyfen8ed.com" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">US</a>
-        <a href="https://or.hyfen8ed.com" target="_blank" rel="noopener" class="px-4 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">TO</a>
-        <span class="px-4 py-1.5 rounded-full bet-accent-outline border font-bold tracking-wide">AND</span>
+      <div class="flex items-center justify-center gap-2 text-xs flex-wrap">
+        <a href="https://us.hyfen8ed.com" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">US</a>
+        <a href="https://to.hyfen8ed.com" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">TO</a>
+        <a href="https://and.hyfen8ed.com" target="_blank" rel="noopener" class="px-3.5 py-1.5 rounded-full bet-card border bet-border bet-fg font-semibold tracking-wide hover:opacity-80 transition-opacity">AND</a>
+        <span class="px-3.5 py-1.5 rounded-full bet-accent-outline border font-bold tracking-wide">BET</span>
       </div>
       <div class="flex items-center justify-center gap-2 text-xs">
         <a href="https://biblecompass.hyfen8ed.com" target="_blank" rel="noopener"
@@ -209,86 +171,56 @@
     </footer>
   </div>
 
-  <!-- Room Sync Modal -->
-  <div id="roomModal" onclick="if(event.target===this) closeRoomModal()" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
-    <div class="w-full max-w-sm rounded-2xl border bet-border bet-card p-5 space-y-4 shadow-xl">
-      <div class="flex items-center justify-between">
-        <h3 class="font-serif-display text-lg font-bold bet-fg">Sync With Your US Room</h3>
-        <button onclick="closeRoomModal()" class="text-xs bet-muted hover:opacity-80">✕</button>
-      </div>
-      <p class="text-xs bet-muted leading-relaxed">
-        Enter the same Room Code you use in <strong class="bet-fg">US</strong> (e.g., <span class="font-mono bet-accent-text">US-8084</span>) so your custom ideas, favorites, and shared memories sync live across both phones.
-      </p>
-      <input id="roomCodeInput" type="text" placeholder="US-8084"
-        class="w-full rounded-xl bet-bg border bet-border px-3 py-2.5 text-sm font-mono uppercase tracking-wider bet-fg focus:outline-none focus:border-[var(--bet-accent)]" />
-      <div class="flex gap-2">
-        <button onclick="connectRoom()" class="bet-accent-btn flex-1 rounded-xl py-2.5 text-xs font-bold hover:opacity-90">Save &amp; Sync</button>
-        <button onclick="disconnectRoom()" class="rounded-xl border bet-border px-3.5 py-2.5 text-xs bet-muted hover:opacity-80">Local Only</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Toast -->
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2 rounded-full bet-accent-btn text-xs font-bold shadow-lg"></div>
 
   <script type="module">
     import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-    import { getDatabase, ref, onValue, set } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
+    import { getDatabase, ref, onValue, push, runTransaction } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-database.js';
 
-    const STORAGE_KEY = 'hyfen8ed_bet_v1';
-    const ENERGIES = [
-      { id: 'any', label: 'Any Energy' },
-      { id: 'low', label: 'Low / Couch (25%)' },
-      { id: 'chill', label: 'Chill (50%)' },
-      { id: 'active', label: 'Active (100%)' }
-    ];
-    const VIBES = [
-      { id: 'any', label: 'All Vibes' },
-      { id: 'home', label: 'At Home' },
-      { id: 'outside', label: 'Outside' },
-      { id: 'family', label: 'Family / Kids' },
-      { id: 'creative', label: 'Creative / Music' },
-      { id: 'talk', label: 'Deep Talk' }
+    const STORAGE_KEY = 'hyfen8ed_bet_community_v1';
+    const CATEGORIES = [
+      { id: 'all', label: 'All Stories' },
+      { id: 'comeback', label: 'Comeback / Recovery' },
+      { id: 'win', label: 'Small Win' },
+      { id: 'kindness', label: 'Kindness' },
+      { id: 'gratitude', label: 'Gratitude' },
+      { id: 'family', label: 'Family & Love' },
+      { id: 'faith', label: 'Faith & Hope' }
     ];
 
-    const DEFAULT_IDEAS = [
-      { id: 'b1', energy: 'low', vibe: 'creative', time: '20 min', title: 'Song-for-Song DJ Trade', desc: 'Take turns playing 3 songs each that meant something to you at a different chapter of life. Zero judging—just listen.' },
-      { id: 'b2', energy: 'low', vibe: 'home', time: '15 min', title: 'Parallel Chill + Hand Holding', desc: 'Sit next to each other doing your own quiet thing (scrolling, doodling, resting) while staying physically connected—zero pressure to talk.' },
-      { id: 'b3', energy: 'chill', vibe: 'outside', time: '25 min', title: 'Sunset / Golden Hour Walk', desc: 'Walk a loop around the neighborhood or a nearby park right before dark. Leave heavy topics at home—just point out weird houses or clouds.' },
-      { id: 'b4', energy: 'low', vibe: 'talk', time: '10 min', title: '3 Small Wins From This Week', desc: 'Each person names 3 tiny things they survived or handled this week—even just getting out of bed or keeping cool.' },
-      { id: 'b5', energy: 'chill', vibe: 'home', time: '30 min', title: 'Pantry Chopped Challenge', desc: 'Pick 3 random things already in the kitchen and make a snack or meal together with zero grocery run.' },
-      { id: 'b6', energy: 'chill', vibe: 'family', time: '20 min', title: 'Living Room Blanket Fort', desc: 'Drape sheets over chairs, grab pillows, and read a story or watch cartoons together inside the fort.' },
-      { id: 'b7', energy: 'active', vibe: 'outside', time: '30 min', title: 'Photo Scavenger Walk', desc: 'Walk outside and each snap 5 phone photos of cool textures, shadows, or funny signs. Compare your shots at the end.' },
-      { id: 'b8', energy: 'low', vibe: 'creative', time: '15 min', title: '5-Minute Blind Portrait Sketch', desc: 'Grab scrap paper and pens—draw each other without looking down at the page. Laugh at the terrible results.' },
-      { id: 'b9', energy: 'chill', vibe: 'creative', time: '25 min', title: 'Unplugged Living Room Session', desc: 'One person plays guitar/beats or picks a playlist, the other relaxes or films a quick behind-the-scenes clip (only if they feel like it).' },
-      { id: 'b10', energy: 'low', vibe: 'home', time: '15 min', title: 'Shoulder & Hand Massage Swap', desc: 'Set a 5-minute timer each. Slow, quiet shoulder or hand massage with zero expectations—just nervous-system calm.' },
-      { id: 'b11', energy: 'chill', vibe: 'talk', time: '20 min', title: 'Dream Board — Zero Budget Limits', desc: 'Talk for 15 minutes about what your ideal peaceful Saturday would look like 2 years from now—no logistics, just dreaming.' },
-      { id: 'b12', energy: 'active', vibe: 'family', time: '25 min', title: 'Kitchen Dance Party (3 Songs)', desc: 'Blast 3 upbeat songs and dance like idiots in the kitchen. Instant mood reset for adults and toddlers alike.' },
-      { id: 'b13', energy: 'chill', vibe: 'outside', time: '20 min', title: 'Stargazing / Porch Sit', desc: 'Step outside with blankets or hoodies, look up for 10 minutes, and name one thing you’re grateful didn’t break you.' },
-      { id: 'b14', energy: 'low', vibe: 'home', time: '30 min', title: 'YouTube Rabbit Hole Trade', desc: 'Each person picks one bizarre, funny, or fascinating 10-minute YouTube video the other has never seen.' },
-      { id: 'b15', energy: 'active', vibe: 'outside', time: '40 min', title: 'Free Local Park / Trail Explore', desc: 'Pick a nearby park, creek, or trail you haven’t walked recently and explore for half an hour with zero destination.' },
-      { id: 'b16', energy: 'low', vibe: 'talk', time: '10 min', title: 'One Verse + One Real Takeaway', desc: 'Open Bible Compass together, pull one verse, and each say in one plain sentence what it means to your week.' }
+    const STARTER_STORIES = [
+      {
+        id: 'seed_1',
+        author: 'Kyle · hyFen8ed',
+        category: 'comeback',
+        title: 'We built this space because good news deserves a louder mic',
+        body: 'The world loves keeping people stuck in their worst chapter. Here, we celebrate people who kept going, chose grace, stayed clean another day, or showed up with love when it was hard.',
+        createdAt: 'Welcome Post',
+        reactions: { celebrate: 1, strength: 1, love: 1 },
+        isSeed: true
+      },
+      {
+        id: 'seed_2',
+        author: 'Community Member',
+        category: 'win',
+        title: 'Took a 20-minute breather instead of exploding',
+        body: 'Old me would have burned the whole night down over a misunderstanding. Today I paused, breathed, came back calm, and we actually laughed about it an hour later. Growth feels quiet at first, then huge.',
+        createdAt: 'Starter Story',
+        reactions: { celebrate: 1, strength: 1, love: 0 },
+        isSeed: true
+      }
     ];
 
-    let state = {
-      theme: 'dark',
-      roomCode: '',
-      energy: 'any',
-      vibe: 'any',
-      listTab: 'done',
-      customIdeas: [],
-      favorites: [],
-      doneLog: []
-    };
-
+    let localState = { theme: 'dark', reacted: {}, localStories: [] };
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-      if (saved) state = { ...state, ...saved };
+      if (saved) localState = { ...localState, ...saved };
     } catch {}
 
-    let currentCard = null;
+    let activeCategory = 'all';
+    let cloudStories = [];
     let db = null;
-    let roomUnsub = null;
 
     if (window.US_FIREBASE_CONFIG?.databaseURL) {
       try {
@@ -298,256 +230,161 @@
     }
 
     function saveLocal() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
-
-    function sanitizeCode(code) {
-      return (code || '').trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
-    }
-
-    function syncToCloud() {
-      saveLocal();
-      if (!db || !state.roomCode) return;
-      const clean = sanitizeCode(state.roomCode);
-      set(ref(db, `us_spaces/${clean}/bet_data`), {
-        customIdeas: state.customIdeas || [],
-        favorites: state.favorites || [],
-        doneLog: (state.doneLog || []).slice(0, 100),
-        updatedAt: Date.now()
-      }).catch(() => {});
-    }
-
-    function subscribeRoom(code) {
-      if (roomUnsub) { roomUnsub(); roomUnsub = null; }
-      const badge = document.getElementById('roomBadge');
-      const clean = sanitizeCode(code);
-      if (!clean || !db) {
-        badge.textContent = clean || 'Local';
-        return;
-      }
-      badge.textContent = clean;
-      const r = ref(db, `us_spaces/${clean}/bet_data`);
-      roomUnsub = onValue(r, (snap) => {
-        const data = snap.val();
-        if (!data) return;
-        state.customIdeas = Array.isArray(data.customIdeas) ? data.customIdeas : [];
-        state.favorites = Array.isArray(data.favorites) ? data.favorites : [];
-        state.doneLog = Array.isArray(data.doneLog) ? data.doneLog : [];
-        saveLocal();
-        updateFavBtn();
-        renderBottomList();
-      });
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(localState)); } catch {}
     }
 
     function applyTheme() {
-      document.documentElement.setAttribute('data-theme', state.theme === 'light' ? 'light' : 'dark');
-      document.getElementById('themeBtn').textContent = state.theme === 'light' ? '☾' : '☀';
+      document.documentElement.setAttribute('data-theme', localState.theme === 'light' ? 'light' : 'dark');
+      document.getElementById('themeBtn').textContent = localState.theme === 'light' ? '☾' : '☀';
     }
 
     window.toggleTheme = () => {
-      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      localState.theme = localState.theme === 'light' ? 'dark' : 'light';
       applyTheme();
       saveLocal();
     };
 
-    function getAllIdeas() {
-      return [...(state.customIdeas || []), ...DEFAULT_IDEAS];
-    }
-
-    function getFilteredIdeas() {
-      const all = getAllIdeas();
-      const filtered = all.filter((i) =>
-        (state.energy === 'any' || i.energy === state.energy) &&
-        (state.vibe === 'any' || i.vibe === state.vibe)
-      );
-      return filtered.length ? filtered : all;
-    }
+    window.toggleCompose = () => {
+      const form = document.getElementById('storyForm');
+      const btn = document.getElementById('composeChevron');
+      const hidden = form.classList.toggle('hidden');
+      btn.textContent = hidden ? '+ Share' : 'Close';
+    };
 
     function renderFilters() {
-      document.getElementById('energyChips').innerHTML = ENERGIES.map((e) => {
-        const cls = state.energy === e.id ? 'chip-active' : 'bet-bg bet-border bet-muted hover:opacity-85';
-        return `<button onclick="setEnergy('${e.id}')" class="px-3 py-1 rounded-full border text-xs transition-all ${cls}">${e.label}</button>`;
-      }).join('');
-      document.getElementById('vibeChips').innerHTML = VIBES.map((v) => {
-        const cls = state.vibe === v.id ? 'chip-active' : 'bet-bg bet-border bet-muted hover:opacity-85';
-        return `<button onclick="setVibe('${v.id}')" class="px-3 py-1 rounded-full border text-xs transition-all ${cls}">${v.label}</button>`;
+      document.getElementById('categoryFilters').innerHTML = CATEGORIES.map((c) => {
+        const cls = activeCategory === c.id ? 'chip-active' : 'bet-card bet-border bet-muted hover:opacity-85';
+        return `<button onclick="setCategory('${c.id}')" class="whitespace-nowrap px-3 py-1.5 rounded-full border text-xs transition-all ${cls}">${c.label}</button>`;
       }).join('');
     }
 
-    window.setEnergy = (id) => { state.energy = id; saveLocal(); renderFilters(); shuffleCard(true); };
-    window.setVibe = (id) => { state.vibe = id; saveLocal(); renderFilters(); shuffleCard(true); };
+    window.setCategory = (id) => {
+      activeCategory = id;
+      renderFilters();
+      renderFeed();
+    };
 
-    function renderCard(card) {
-      currentCard = card;
-      const vibeObj = VIBES.find((v) => v.id === card.vibe) || { label: 'Together' };
-      const energyObj = ENERGIES.find((e) => e.id === card.energy) || { label: 'Chill' };
-      document.getElementById('cardVibeBadge').textContent = vibeObj.label;
-      document.getElementById('cardEnergyBadge').textContent = energyObj.label;
-      document.getElementById('cardTimeBadge').textContent = `${card.time || '20 min'} · $0`;
-      document.getElementById('cardTitle').textContent = card.title;
-      document.getElementById('cardDesc').textContent = card.desc || 'Keep it simple, free, and low pressure.';
-      const body = document.getElementById('deckCardBody');
-      body.classList.remove('animate-card');
-      void body.offsetWidth;
-      body.classList.add('animate-card');
-      updateFavBtn();
+    function getAllStories() {
+      const live = cloudStories.length ? cloudStories : localState.localStories;
+      return [...live, ...STARTER_STORIES];
     }
 
-    window.shuffleCard = (forceAny = false) => {
-      const pool = getFilteredIdeas();
-      let pick = pool[Math.floor(Math.random() * pool.length)];
-      if (!forceAny && pool.length > 1 && currentCard && pick.id === currentCard.id) {
-        const others = pool.filter((i) => i.id !== currentCard.id);
-        pick = others[Math.floor(Math.random() * others.length)];
-      }
-      renderCard(pick);
-    };
-
-    function updateFavBtn() {
-      const btn = document.getElementById('favBtn');
-      const isFav = currentCard && state.favorites.includes(currentCard.id);
-      btn.textContent = isFav ? '★' : '☆';
-      btn.style.color = isFav ? 'var(--bet-accent)' : '';
-    }
-
-    window.toggleFavorite = () => {
-      if (!currentCard) return;
-      const idx = state.favorites.indexOf(currentCard.id);
-      if (idx >= 0) {
-        state.favorites.splice(idx, 1);
-        showToast('Removed from favorites');
-      } else {
-        state.favorites.unshift(currentCard.id);
-        showToast('Saved to favorites ★');
-      }
-      syncToCloud();
-      updateFavBtn();
-      renderBottomList();
-    };
-
-    window.markDoneTogether = () => {
-      if (!currentCard) return;
-      state.doneLog.unshift({
-        id: 'd_' + Date.now(),
-        title: currentCard.title,
-        vibe: (VIBES.find((v) => v.id === currentCard.vibe) || { label: 'Together' }).label,
-        ts: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })
-      });
-      syncToCloud();
-      renderBottomList();
-      showToast('Logged to Done Together ✓');
-    };
-
-    window.toggleIdeaForm = () => {
-      const form = document.getElementById('customIdeaForm');
-      const chev = document.getElementById('ideaFormChevron');
-      const hidden = form.classList.toggle('hidden');
-      chev.textContent = hidden ? '+ Add' : 'Close';
-    };
-
-    window.saveCustomIdea = (e) => {
+    window.submitStory = async (e) => {
       e.preventDefault();
-      const title = document.getElementById('ideaTitle').value.trim();
-      if (!title) return;
-      const item = {
-        id: 'ci_' + Date.now(),
+      const author = document.getElementById('storyAuthor').value.trim() || 'Anonymous';
+      const category = document.getElementById('storyCategory').value;
+      const title = document.getElementById('storyTitle').value.trim();
+      const body = document.getElementById('storyBody').value.trim();
+      if (!title || !body) return;
+
+      const story = {
+        author,
+        category,
         title,
-        desc: document.getElementById('ideaDesc').value.trim(),
-        energy: document.getElementById('ideaEnergy').value,
-        vibe: document.getElementById('ideaVibe').value,
-        time: document.getElementById('ideaTime').value.trim() || '20 min'
+        body,
+        createdAt: new Date().toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }),
+        ts: Date.now(),
+        reactions: { celebrate: 0, strength: 0, love: 0 }
       };
-      state.customIdeas.unshift(item);
-      syncToCloud();
+
+      if (db) {
+        try {
+          await push(ref(db, 'us_spaces/BET_COMMUNITY/stories'), story);
+        } catch {
+          localState.localStories.unshift({ ...story, id: 'loc_' + Date.now() });
+          saveLocal();
+          renderFeed();
+        }
+      } else {
+        localState.localStories.unshift({ ...story, id: 'loc_' + Date.now() });
+        saveLocal();
+        renderFeed();
+      }
+
       e.target.reset();
-      toggleIdeaForm();
-      renderCard(item);
-      showToast('Added to your AND deck ✓');
+      toggleCompose();
+      showToast('✓ Positive story shared with BET!');
     };
 
-    window.switchListTab = (tab) => {
-      state.listTab = tab;
-      renderBottomList();
-    };
-
-    window.selectFavCard = (id) => {
-      const found = getAllIdeas().find((i) => i.id === id);
-      if (found) {
-        renderCard(found);
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.reactToStory = (storyId, type) => {
+      const key = `${storyId}:${type}`;
+      if (localState.reacted[key]) {
+        showToast('You already sent that uplift ✓');
+        return;
       }
-    };
+      localState.reacted[key] = true;
+      saveLocal();
 
-    function renderBottomList() {
-      document.getElementById('doneCount').textContent = state.doneLog.length;
-      document.getElementById('favCount').textContent = state.favorites.length;
-
-      const doneBtn = document.getElementById('tabDoneBtn');
-      const favBtn = document.getElementById('tabFavBtn');
-      if (state.listTab === 'done') {
-        doneBtn.className = 'px-3 py-1.5 rounded-full border text-xs chip-active';
-        favBtn.className = 'px-3 py-1.5 rounded-full border bet-border bet-bg bet-muted text-xs';
+      if (db && !storyId.startsWith('seed_') && !storyId.startsWith('loc_')) {
+        runTransaction(ref(db, `us_spaces/BET_COMMUNITY/stories/${storyId}/reactions/${type}`), (curr) => (curr || 0) + 1).catch(() => {});
       } else {
-        favBtn.className = 'px-3 py-1.5 rounded-full border text-xs chip-active';
-        doneBtn.className = 'px-3 py-1.5 rounded-full border bet-border bet-bg bet-muted text-xs';
-      }
-
-      const wrap = document.getElementById('bottomList');
-      if (state.listTab === 'done') {
-        if (!state.doneLog.length) {
-          wrap.innerHTML = `<div class="text-xs bet-muted text-center py-4">No moments logged yet. Tap <strong class="bet-fg">✓ AND — Let’s Do It!</strong> to save a memory.</div>`;
-          return;
+        const list = storyId.startsWith('seed_') ? STARTER_STORIES : localState.localStories;
+        const found = list.find((s) => s.id === storyId);
+        if (found) {
+          if (!found.reactions) found.reactions = { celebrate: 0, strength: 0, love: 0 };
+          found.reactions[type] = (found.reactions[type] || 0) + 1;
+          saveLocal();
         }
-        wrap.innerHTML = state.doneLog.slice(0, 30).map((d) => `
-          <div class="rounded-xl bet-bg border bet-border px-3 py-2.5 flex items-start justify-between gap-2 text-xs">
-            <div class="space-y-0.5">
-              <div class="font-semibold bet-fg">${escapeHtml(d.title)}</div>
-              <div class="text-[11px] bet-muted">${escapeHtml(d.vibe)}</div>
-            </div>
-            <span class="text-[11px] bet-muted font-mono shrink-0">${escapeHtml(d.ts)}</span>
-          </div>
-        `).join('');
-      } else {
-        const all = getAllIdeas();
-        const favItems = state.favorites.map((id) => all.find((i) => i.id === id)).filter(Boolean);
-        if (!favItems.length) {
-          wrap.innerHTML = `<div class="text-xs bet-muted text-center py-4">Tap <strong class="bet-fg">☆</strong> on any card to save your favorites here.</div>`;
-          return;
-        }
-        wrap.innerHTML = favItems.map((f) => `
-          <button onclick="selectFavCard('${f.id}')" class="w-full text-left rounded-xl bet-bg border bet-border px-3 py-2.5 flex items-center justify-between gap-2 text-xs hover:opacity-85">
-            <span class="font-semibold bet-fg">${escapeHtml(f.title)}</span>
-            <span class="text-[11px] bet-accent-text font-mono shrink-0">${escapeHtml(f.time || '20 min')}</span>
-          </button>
-        `).join('');
+        renderFeed();
       }
-    }
+      showToast('Uplift sent 🙌');
+    };
 
     function escapeHtml(str) {
       return String(str || '').replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
     }
 
-    window.openRoomModal = () => {
-      document.getElementById('roomCodeInput').value = state.roomCode || '';
-      document.getElementById('roomModal').classList.remove('hidden');
-    };
-    window.closeRoomModal = () => document.getElementById('roomModal').classList.add('hidden');
-    window.connectRoom = () => {
-      const code = sanitizeCode(document.getElementById('roomCodeInput').value);
-      state.roomCode = code;
-      saveLocal();
-      subscribeRoom(code);
-      if (code) syncToCloud();
-      closeRoomModal();
-      showToast(code ? `Synced with ${code}` : 'Switched to Local Only');
-    };
-    window.disconnectRoom = () => {
-      state.roomCode = '';
-      saveLocal();
-      subscribeRoom('');
-      closeRoomModal();
-      showToast('Local Only mode');
-    };
+    function renderFeed() {
+      const wrap = document.getElementById('storiesFeed');
+      const all = getAllStories();
+      const filtered = activeCategory === 'all' ? all : all.filter((s) => s.category === activeCategory);
+
+      if (!filtered.length) {
+        wrap.innerHTML = `<div class="rounded-2xl border border-dashed bet-border p-6 text-center text-xs bet-muted">No stories in this category yet — be the first to share a win above!</div>`;
+        return;
+      }
+
+      wrap.innerHTML = filtered.map((s) => {
+        const catObj = CATEGORIES.find((c) => c.id === s.category) || { label: 'Positive' };
+        const rx = s.reactions || { celebrate: 0, strength: 0, love: 0 };
+        const btn = (type, emoji, label) => {
+          const active = localState.reacted[`${s.id}:${type}`];
+          return `<button onclick="reactToStory('${s.id}', '${type}')" class="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-medium transition-opacity hover:opacity-85 ${active ? 'bet-accent-outline' : 'bet-border bet-bg bet-muted'}">${emoji} <span>${label}</span> <span class="font-mono">${rx[type] || 0}</span></button>`;
+        };
+        return `
+          <article class="rounded-2xl border bet-border bet-card p-4 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bet-accent-soft bet-accent-text">${escapeHtml(catObj.label)}</span>
+              <span class="text-[11px] bet-muted font-mono">${escapeHtml(s.createdAt || '')}</span>
+            </div>
+            <h3 class="font-serif-display text-lg font-bold bet-fg leading-snug">${escapeHtml(s.title)}</h3>
+            <p class="text-xs bet-muted leading-relaxed whitespace-pre-wrap">${escapeHtml(s.body)}</p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t bet-border">
+              <span class="text-[11px] bet-muted">Shared by <strong class="bet-fg">${escapeHtml(s.author || 'Anonymous')}</strong></span>
+              <div class="flex items-center gap-1.5">
+                ${btn('celebrate', '🙌', 'Win')}
+                ${btn('strength', '🔥', 'Strength')}
+                ${btn('love', '❤️', 'Love')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    if (db) {
+      onValue(ref(db, 'us_spaces/BET_COMMUNITY/stories'), (snap) => {
+        const val = snap.val();
+        if (!val) { cloudStories = []; renderFeed(); return; }
+        cloudStories = Object.entries(val)
+          .map(([id, item]) => ({ id, ...item }))
+          .sort((a, b) => (b.ts || 0) - (a.ts || 0));
+        renderFeed();
+      }, () => {
+        const b = document.getElementById('liveBadge');
+        if (b) b.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span><span>Local</span>`;
+      });
+    }
 
     let toastTimer;
     function showToast(msg) {
@@ -564,9 +401,7 @@
 
     applyTheme();
     renderFilters();
-    shuffleCard(true);
-    renderBottomList();
-    subscribeRoom(state.roomCode);
+    renderFeed();
   </script>
 </body>
 </html>
